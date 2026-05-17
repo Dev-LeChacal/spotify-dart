@@ -1096,7 +1096,11 @@ PlaylistTrack _$PlaylistTrackFromJson(Map<String, dynamic> json) => PlaylistTrac
   ..addedAt = json['added_at'] == null ? null : DateTime.parse(json['added_at'] as String)
   ..addedBy = json['added_by'] == null ? null : UserPublic.fromJson(json['added_by'] as Map<String, dynamic>)
   ..isLocal = json['is_local'] as bool?
-  ..track = json['track'] == null ? null : Track.fromJson(json['track'] as Map<String, dynamic>);
+  ..track = json['track'] != null
+      ? Track.fromJson(json['track'] as Map<String, dynamic>)
+      : json['item'] != null
+          ? Track.fromJson(json['item'] as Map<String, dynamic>)
+          : null;
 
 Map<String, dynamic> _$PlaylistTrackToJson(PlaylistTrack instance) => <String, dynamic>{
       'added_at': instance.addedAt?.toIso8601String(),

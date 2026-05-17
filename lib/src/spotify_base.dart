@@ -118,7 +118,8 @@ abstract class SpotifyApiBase {
           ),
         );
 
-  SpotifyApiBase._withAccessToken(String accessToken) : this.fromClient(oauth2.Client(oauth2.Credentials(accessToken)));
+  SpotifyApiBase._withAccessToken(String accessToken)
+      : this.fromClient(oauth2.Client(oauth2.Credentials(accessToken)));
 
   static Future<SpotifyApi> _asyncFromCredentials(
     SpotifyApiCredentials credentials, [
@@ -195,6 +196,7 @@ abstract class SpotifyApiBase {
           secret: credentials.clientSecret,
           httpClient: httpClient,
         );
+
         credentialRefreshedWrapperCallback(oauthCredentials);
       }
 
